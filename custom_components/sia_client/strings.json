@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SIA Client Setup",
+        "description": "Configure your SIA alarm system connection",
+        "data": {
+          "host": "Primary Server IP Address",
+          "port": "Primary Server Port",
+          "backup_host": "Backup Server IP Address (optional)",
+          "backup_port": "Backup Server Port (optional)",
+          "device_id": "Device ID"
+        },
+        "data_description": {
+          "host": "IP address of the primary SIA receiver server (default: 83.206.24.21)",
+          "port": "TCP port for primary server (default: 10015)",
+          "backup_host": "IP address of the backup SIA receiver server (default: 80.14.25.1)",
+          "backup_port": "TCP port for backup server (default: 10015)",
+          "device_id": "Your alarm system's unique device identifier (default: 6652)"
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure SIA Client",
+        "description": "Update your SIA alarm system connection settings",
+        "data": {
+          "host": "Primary Server IP Address",
+          "port": "Primary Server Port",
+          "backup_host": "Backup Server IP Address (optional)",
+          "backup_port": "Backup Server Port (optional)",
+          "device_id": "Device ID"
+        },
+        "data_description": {
+          "host": "IP address of the primary SIA receiver server",
+          "port": "TCP port for primary server",
+          "backup_host": "IP address of the backup SIA receiver server",
+          "backup_port": "TCP port for backup server",
+          "device_id": "Your alarm system's unique device identifier"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to SIA server",
+      "invalid_device_id": "Device ID must be between 1 and 9999",
+      "unknown": "Unexpected error occurred"
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "reconfigure_successful": "Configuration updated successfully. The integration will reload with new settings."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Advanced Options",
+        "description": "Configure advanced SIA client settings",
+        "data": {
+          "heartbeat_interval": "Heartbeat Interval (seconds)",
+          "reconnect_delay": "Max Reconnect Delay (seconds)",
+          "buffer_size": "Message Buffer Size",
+          "max_failures_before_failover": "Failures Before Failover",
+          "failback_check_interval": "Failback Check Interval (seconds)"
+        },
+        "data_description": {
+          "heartbeat_interval": "Interval between heartbeat messages (default: 600s / 10 minutes)",
+          "reconnect_delay": "Maximum delay between reconnection attempts (default: 30s)",
+          "buffer_size": "Maximum number of messages to buffer when disconnected (default: 100)",
+          "max_failures_before_failover": "Number of consecutive failures before switching to backup server (default: 3)",
+          "failback_check_interval": "When on backup server, interval to check if primary server is available again (default: 300s / 5 minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "connection_state": {
+        "name": "Connection State"
+      },
+      "current_server": {
+        "name": "Current Server"
+      },
+      "buffered_messages": {
+        "name": "Buffered Messages"
+      }
+    },
+    "binary_sensor": {
+      "transmitter_battery": {
+        "name": "Transmitter Battery"
+      },
+      "ac_power": {
+        "name": "AC Power"
+      },
+      "network_status": {
+        "name": "Network Status"
+      }
+    }
+  }
+}

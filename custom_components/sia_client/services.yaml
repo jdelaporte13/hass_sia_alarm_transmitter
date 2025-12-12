@@ -1,0 +1,20 @@
+send_event:
+  name: Send SIA Event
+  description: Send a custom SIA event to the alarm server
+  fields:
+    event_code:
+      name: Event Code
+      description: SIA event code (e.g., NBA, NCL, NOP)
+      required: true
+      example: "NBA"
+      selector:
+        text:
+    zone:
+      name: Zone
+      description: Zone number (optional, for NBA events)
+      required: false
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 999

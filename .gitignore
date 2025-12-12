@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+*.egg-info/
+dist/
+build/
+
+# Testing
+.pytest_cache/
+*.coverage
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# macOS
+.DS_Store
+
+# Test and debug files
+test_*.py
+debug_*.py
+*.dat
+*.json.tmp
+*.pcap
+*.cap
+*.csv
+
+# Home Assistant
+home-assistant.log
